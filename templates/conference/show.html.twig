@@ -20,7 +20,7 @@
     La conférence à eu lieu à {{ conference.city }} en {{ conference.year }}
 </p>
 {% for comment in comments %} 
-    <div class="d-flex flex-column my-3 p-4 bg-secondary">
+    <div class="d-flex flex-column my-3 p-4 border rounded bg-white">
     <h3>
         {{ comment.author }}
     </h3>
@@ -29,12 +29,20 @@
     </p>
     </div>
 {% endfor %}
-{% if previous >= 0 %}
-    <a href="{{ path('comment', { id: comment.id, offset: previous }) }}">Previous</a>
-{% endif %}
-{% if next < comments|length %}
-    <a href="{{ path('comment', { id: comment.id, offset: next }) }}">Next</a>
-{% endif %}
 
-<a href="{{ path('app_conference') }}" class="btn btn-danger">Retour</a>
+<div class="btn-container  d-flex justify-content-between mt-3">
+    <div class="next-prev-buttons">
+        {% if previous >= 0 %}
+            <a href="{{ path('ficheConference', { id: conference.id, offset: previous }) }}" class="btn btn-primary">Previous</a>
+        {% endif %}
+        {% if next < comments|length %}
+            <a href="{{ path('ficheConference', { id: conference.id, offset: next }) }}" class="btn btn-primary">Next</a>
+        {% endif %}
+    </div>
+
+    <div class="other">
+        <a href="{{ path('FormConference', { id: conference.id }) }}" class="btn btn-success">Créer un commentaire</a>
+        <a href="{{ path('app_conference') }}" class="btn btn-danger">Retour</a>
+    </div>
+</div>
 {% endblock %}

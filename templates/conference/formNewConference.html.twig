@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle conférence{% endblock %}
+
+{% block container %}
+
+<style>
+    h1{
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+</style>
+{% block stylesheets %}
+{% endblock %}
+
+<h1 class="mb-3">
+    Créer une nouvelle conférence Ô grand maître
+</h1>
+
+{{ form(form) }}
+
+
+{# <a href="{{ path('ficheConference', { id : conference.id }) }}" class="btn btn-danger mt-3">Retour</a> #}
+{% endblock %}

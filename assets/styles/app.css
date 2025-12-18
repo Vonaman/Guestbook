@@ -1,3 +1,17 @@
+html{
+    font-size: 16px;
+}
+
 body {
-    background-color: skyblue;
+    background-color: #f8f8f8;
+}
+
+.btn{
+    font-size: .9rem;
+}
+
+#comment_form{
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 0.5rem;
 }
