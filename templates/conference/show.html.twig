@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ conference.name }}{% endblock %}
+
+{% block container %}
+
+<style>
+    h1{
+        font-size: 2rem;
+        font-weight: 700;
+    }
+</style>
+{% block stylesheets %}
+{% endblock %}
+
+<h1 class="mb-3">
+    {{ conference.name }} 
+</h1>
+<p class="city">
+    La conférence à eu lieu à {{ conference.city }} en {{ conference.year }}
+</p>
+{% for comment in comments %} 
+    <div class="d-flex flex-column my-3 p-4 bg-secondary">
+    <h3>
+        {{ comment.author }}
+    </h3>
+    <p>
+        {{ comment.text }}
+    </p>
+    </div>
+{% endfor %}
+{% if previous >= 0 %}
+    <a href="{{ path('comment', { id: comment.id, offset: previous }) }}">Previous</a>
+{% endif %}
+{% if next < comments|length %}
+    <a href="{{ path('comment', { id: comment.id, offset: next }) }}">Next</a>
+{% endif %}
+
+<a href="{{ path('app_conference') }}" class="btn btn-danger">Retour</a>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Livre d'or des conférences{% endblock %}
+
+{% block container %}
+
+{% block stylesheets %}
+{% endblock %}
+
+<h1 class="mb-3">
+    Faîtes-nous un retour !!!
+</h1>
+
+{% if conferences %}
+    <ul class="list-group">
+        {% for conference in conferences %}
+            <li class="list-group-item list-group-item-action d-flex justify-content-between">    
+                {{ conference }}
+                <a href="{{ path('ficheConference', { id : conference.id }) }}">ouvrir</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <h4>
+        Pas de conferences, pour le moment...
+    </h4>
+{% endif %}
+{% endblock %}
